@@ -1,38 +1,227 @@
-ion-card {
-  max-width: 32rem;
-  margin: 1rem auto;
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
-.counter-value {
-  margin: 2rem 0;
-  font-size: 4rem;
-  font-weight: 700;
-  line-height: 1;
-  text-align: center;
-}
-
-.counter-actions {
+.search-bar {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  justify-content: center;
+  gap: 10px;
+  margin-bottom: 1rem;
+  align-items: flex-end;
+
+  ion-input {
+    flex: 1;
+  }
+
+  .search-btn {
+    height: 54px;
+    margin: 0;
+  }
 }
 
-.counter-actions ion-button {
-  min-width: 6rem;
-}
-ion-list {
-  max-width: 32rem;
-  margin: 1rem auto;
+.themes-container {
+  margin-bottom: 1.5rem;
+  width: 100%;
+  overflow: hidden;
+
+  .themes-label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--ion-color-medium);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .chips-scroll {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; // Skryje scrollbar pro čistý vzhled
+
+    &::-webkit-scrollbar {
+      display: none; // Skryje scrollbar na mobilech
+    }
+
+    .theme-chip {
+      background: #18181b;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--ion-text-color);
+      cursor: pointer;
+      font-size: 0.85rem;
+      padding: 8px 14px;
+      border-radius: 20px;
+      margin: 0;
+      white-space: nowrap; // Zabrání zalamování textu
+      flex-shrink: 0; // Zabrání smrštění čipů na úzkém displeji
+      display: inline-flex;
+      align-items: center;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: var(--ion-color-primary);
+        border-color: var(--ion-color-primary);
+        color: #fff;
+      }
+    }
+  }
 }
 
-ion-note {
-  font-size: 1.5rem;
-  font-weight: 700;
+.movies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+
+  @media (max-width: 576px) {
+    grid-template-columns: 1fr; // Na malých mobilech jedna karta na řádek pro maximální přehlednost
+  }
 }
 
-.empty-state {
-  margin: 2rem auto;
+.movie-card {
+  background: #18181b;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  .poster-img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover; // Drží správný poměr stran a nedeformuje se
+    cursor: pointer;
+    transition: opacity 0.2s;
+
+    @media (max-width: 576px) {
+      height: 320px; // O něco kompaktnější výška na menších telefonech
+    }
+
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+
+  ion-card-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--ion-color-primary);
+    }
+  }
+}
+
+.description {
+  font-size: 0.85rem;
   color: var(--ion-color-medium);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.detail-trigger-btn {
+  margin-bottom: 0.5rem;
+}
+
+.rating-item {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.rating-label {
   text-align: center;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.action-btn {
+  margin-top: auto;
+}
+
+.state-box {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--ion-color-medium);
+  
+  ion-spinner {
+    margin-bottom: 1rem;
+  }
+}
+
+.error-text {
+  color: var(--ion-color-danger);
+  text-align: center;
+  font-weight: 600;
+}
+
+// Styly pro Modal detail
+.modal-content-bg {
+  background: #121214;
+}
+
+.modal-detail-container {
+  display: flex;
+  gap: 2rem;
+  max-width: 700px;
+  margin: 0 auto;
+  padding-top: 1rem;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .modal-poster {
+    width: 240px;
+    height: 360px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+  }
+
+  .modal-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .modal-year {
+      color: var(--ion-color-medium);
+      margin: 0;
+    }
+
+    .modal-divider {
+      border: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      margin: 0.5rem 0;
+    }
+
+    h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .modal-desc {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--ion-color-medium);
+      margin: 0 0 1rem 0;
+    }
+  }
 }

@@ -1,12 +1,149 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>CounterApp</ion-title>
+    <ion-title>Filmová databáze</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true" class="ion-padding">
-  <app-counter
-    heading="Nové počítadlo"
-    (saved)="onSaved($event)"
-  ></app-counter>
+  <div class="container">
+    
+    <!-- Vyhledávací formulář -->
+    <div class="search-bar">
+      <ion-input
+        label="Hledat film"
+        label-placement="stacked"
+        fill="outline"
+        placeholder="Zadej název filmu (např. Avatar, Batman)..."
+        [(ngModel)]="searchTerm"
+        (keyup.enter)="searchMovies()"
+      ></ion-input>
+      <ion-button (click)="searchMovies()" [disabled]="loading()" class="search-btn">
+        Hledat
+      </ion-button>
+    </div>
+
+    <!-- Rychlé tipy na kultovní filmy pod vyhledáváním -->
+    <div class="themes-container">
+      <span class="themes-label">Populární tipy:</span>
+      <div class="chips-scroll">
+        @for (item of popularMovies; track item) {
+          <ion-chip (click)="selectMovieShortcut(item)" class="theme-chip">
+            🎬 {{ item }}
+          </ion-chip>
+        }
+      </div>
+    </div>
+
+    @if (loading()) {
+      <div class="state-box">
+        <ion-spinner></ion-spinner>
+        <p>Hledám filmy na serveru…</p>
+      </div>
+    } @else if (errorMessage()) {
+      <p class="error-text">{{ errorMessage() }}</p>
+    } @else if (movies().length === 0) {
+      <div class="state-box">
+        <p>Zadej název filmu do vyhledávání výše nebo vyber z populárních tipů.</p>
+      </div>
+    } @else {
+      <div class="movies-grid">
+        @for (movie of movies(); track movie.id) {
+          <ion-card class="movie-card">
+            <img
+              [src]="movie.posterUrl"
+              [alt]="movie.title"
+              class="poster-img"
+              (error)="movie.posterUrl = 'assets/no-poster.png'"
+              (click)="openDetail(movie)"
+            />
+            <ion-card-header>
+              <ion-card-subtitle>{{ movie.releaseYear }}</ion-card-subtitle>
+              <ion-card-title (click)="openDetail(movie)">
+                {{ movie.title }}
+              </ion-card-title>
+            </ion-card-header>
+
+            <ion-card-content>
+              <p class="description">{{ movie.description }}</p>
+
+              <ion-button expand="block" fill="clear" size="small" class="detail-trigger-btn" (click)="openDetail(movie)">
+                🔍 Zobrazit detail filmu
+              </ion-button>
+
+              <ion-item lines="none" class="rating-item">
+                <ion-range
+                  [min]="1"
+                  [max]="10"
+                  [step]="1"
+                  [pin]="true"
+                  [value]="getRating(movie.id)"
+                  (ionChange)="setRating(movie.id, $event.detail.value)"
+                >
+                  <ion-label slot="start">1</ion-label>
+                  <ion-label slot="end">10</ion-label>
+                </ion-range>
+              </ion-item>
+
+              <p class="rating-label">
+                Tvoje hodnocení: <strong>⭐ {{ getRating(movie.id) }} / 10</strong>
+              </p>
+
+              <ion-button
+                expand="block"
+                [color]="savedIds()[movie.id] ? 'medium' : 'success'"
+                class="action-btn"
+                (click)="saveMovie(movie)"
+              >
+                {{ savedIds()[movie.id] ? '✓ Uloženo v databázi' : 'Uložit do mých filmů' }}
+              </ion-button>
+            </ion-card-content>
+          </ion-card>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- MODAL OKNO PRO DETAIL FILMU -->
+  <ion-modal [isOpen]="!!selectedMovie()" (didDismiss)="closeDetail()">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>{{ selectedMovie()?.title }}</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="closeDetail()">Zavřít</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding modal-content-bg">
+        @if (selectedMovie(); as movie) {
+          <div class="modal-detail-container">
+            <img
+              [src]="movie.posterUrl"
+              [alt]="movie.title"
+              class="modal-poster"
+              (error)="movie.posterUrl = 'assets/no-poster.png'"
+            />
+            <div class="modal-info">
+              <h2>{{ movie.title }}</h2>
+              <p class="modal-year"><strong>Rok vydání:</strong> {{ movie.releaseYear }}</p>
+
+              <hr class="modal-divider" />
+              <h3>O filmu:</h3>
+              <p class="modal-desc">{{ movie.description }}</p>
+
+              @if (movie.imdbUrl) {
+                <ion-button expand="block" fill="outline" color="warning" [href]="movie.imdbUrl" target="_blank">
+                  Otevřít na IMDb ↗
+                </ion-button>
+              }
+
+              <ion-button expand="block" color="medium" fill="clear" (click)="closeDetail()">
+                Zpět na vyhledávání
+              </ion-button>
+            </div>
+          </div>
+        }
+      </ion-content>
+    </ng-template>
+  </ion-modal>
 </ion-content>

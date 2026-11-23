@@ -1,65 +1,47 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>Historie</ion-title>
+    <ion-title>Moje filmová databáze</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true" class="ion-padding">
-  @if (!counterService.initialized()) {
-    <div class="state-message">
-      <ion-spinner></ion-spinner>
-      <p>Načítám historii…</p>
-    </div>
-  } @else if (counterService.counters().length === 0) {
-    <p class="state-message">Historie je zatím prázdná.</p>
-  } @else {
-    <!-- Vyhledávání podle názvu -->
-    <ion-searchbar [(ngModel)]="searchTerm" placeholder="Hledat podle názvu..."></ion-searchbar>
+  <div class="saved-container">
+    @if (movieService.movies().length === 0) {
+      <div class="empty-state">
+        <h2>Zatím žádné uložené filmy</h2>
+        <p>Jdi na první záložku, vyhledej si filmy a ulož si je sem!</p>
+      </div>
+    } @else {
+      <div class="header-action">
+        <p>Uložených filmů: <strong>{{ movieService.movies().length }}</strong></p>
+        <ion-button color="danger" fill="solid" size="small" class="action-btn" (click)="movieService.clear()">
+          Smazat vše
+        </ion-button>
+      </div>
 
-    <!-- Řazení historie -->
-    <ion-item>
-      <ion-select [(ngModel)]="sortBy" label="Seřadit podle">
-        <ion-select-option value="date-desc">Od nejnovějšího</ion-select-option>
-        <ion-select-option value="date-asc">Od nejstaršího</ion-select-option>
-        <ion-select-option value="name">Podle názvu</ion-select-option>
-        <ion-select-option value="value">Podle hodnoty</ion-select-option>
-      </ion-select>
-    </ion-item>
-
-    <!-- Statistiky (Celkový součet a Varianta A - Průměr) -->
-    <div class="ion-padding" style="margin: 10px 0; background: var(--ion-color-light, #f4f5f8); border-radius: 8px;">
-      <p style="margin: 0 0 5px 0;"><strong>Celkový součet hodnot:</strong> {{ totalSum() }}</p>
-      <p style="margin: 0;"><strong>Průměr hodnot:</strong> {{ averageValue() }}</p>
-    </div>
-
-    <div class="history-header">
-      <p>Zobrazeno záznamů: {{ filteredCounters().length }} z {{ counterService.counters().length }}</p>
-      <ion-button color="danger" fill="outline" size="small" (click)="clear()">
-        Vymazat vše
-      </ion-button>
-    </div>
-
-    <ion-list>
-      @for (counter of filteredCounters(); track counter.id) {
-        <ion-item>
-          <ion-label>
-            <h2>{{ counter.name }}</h2>
-            <p>{{ counter.createdAt | date: 'd. M. y, HH:mm' }}</p>
-          </ion-label>
-
-          <ion-note slot="end">{{ counter.value }}</ion-note>
-
-          <ion-button
-            slot="end"
-            color="danger"
-            fill="clear"
-            aria-label="Odstranit záznam"
-            (click)="remove(counter.id)"
-          >
-            Odstranit
-          </ion-button>
-        </ion-item>
-      }
-    </ion-list>
-  }
+      <div class="saved-grid">
+        @for (movie of movieService.movies(); track movie.id) {
+          <ion-card class="saved-card">
+            @if (movie.imageUrl) {
+              <img [src]="movie.imageUrl" [alt]="movie.name" class="saved-poster" />
+            }
+            <ion-card-header>
+              <ion-card-title>{{ movie.name }}</ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <div class="badge-rating">
+                ⭐ Hodnocení: <strong>{{ movie.value }} / 10</strong>
+              </div>
+              @if (movie.createdAt) {
+                <p class="date-text">Uloženo: {{ movie.createdAt | date: 'd. M. y, HH:mm' }}</p>
+              }
+              <ion-button expand="block" color="danger" fill="outline" class="action-btn" (click)="remove(movie.id)">
+                Odstranit film
+              </ion-button>
+            </ion-card-content>
+          </ion-card>
+        }
+      </div>
+    }
+  </div>
 </ion-content>

@@ -1,22 +1,113 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>
-      Tab 3
-    </ion-title>
+    <ion-title>Osobní filmový profil</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 3</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="tab3-container">
+    
+    <!-- 4 HLAVNÍ METRIKY (ČISTÝ DESIGN) -->
+    <div class="metrics-grid-4">
+      <div class="metric-box">
+        <span class="metric-value">{{ totalMovies() }}</span>
+        <span class="metric-label">Celkem filmů</span>
+      </div>
+      <div class="metric-box">
+        <span class="metric-value">{{ averageRating() }}</span>
+        <span class="metric-label">Průměrná známka</span>
+      </div>
+      <div class="metric-box">
+        <span class="metric-value">{{ countOfTens() }}</span>
+        <span class="metric-label">Hodnocení 10/10</span>
+      </div>
+      <div class="metric-box">
+        <span class="metric-value">{{ percentageHighRated() }}%</span>
+        <span class="metric-label">Známka 8+</span>
+      </div>
+    </div>
 
-<div class="ion-padding">
-  <h2>O aplikaci</h2>
-  <p>Autor: Hana Vašťáková</p>
-  <p>AP5PM 2026</p>
-</div>
+    @if (totalMovies() === 0) {
+      <ion-card class="empty-card">
+        <ion-card-content class="empty-state-box">
+          <p>Zatím nemáš v knihovně žádné filmy. Jdi na první záložku, vyhledej si své oblíbené snímky a ulož si je sem!</p>
+        </ion-card-content>
+      </ion-card>
+    } @else {
 
+      <!-- 🏆 TVÉ NEJLEPŠÍ FILMY -->
+      @if (topMovies().length > 0) {
+        <ion-card class="top-movie-card">
+          <ion-card-header>
+            <ion-card-title>Nejlépe hodnocené filmy</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <div class="top-movies-grid">
+              @for (movie of topMovies(); track movie.id) {
+                <div class="top-movie-item">
+                  <img [src]="movie.imageUrl" [alt]="movie.name" class="top-poster" (error)="movie.imageUrl = 'assets/no-poster.png'" />
+                  <h3 class="top-movie-title" [title]="movie.name">{{ movie.name }}</h3>
+                  <ion-badge color="success">⭐ {{ movie.value }} / 10</ion-badge>
+                </div>
+              }
+            </div>
+          </ion-card-content>
+        </ion-card>
+      }
+
+      <!-- 📊 ROZDĚLENÍ HODNOCENÍ -->
+      <ion-card class="chart-card">
+        <ion-card-header>
+          <ion-card-title>Rozdělení hodnocení</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <div class="chart-wrapper">
+            @for (rating of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; track rating) {
+              <div class="bar-column">
+                <span class="bar-count">
+                  {{ ratingDistribution()[rating] > 0 ? ratingDistribution()[rating] : '' }}
+                </span>
+                <div class="bar-track">
+                  <div
+                    class="bar-fill"
+                    [class.has-value]="ratingDistribution()[rating] > 0"
+                    [style.height]="calculateBarHeight(ratingDistribution()[rating])"
+                  ></div>
+                </div>
+                <span class="bar-label">{{ rating }}</span>
+              </div>
+            }
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- 🕒 POSLEDNÍ PŘIDANÝ FILM -->
+      @if (lastAddedMovie(); as last) {
+        <ion-card class="last-added-card">
+          <ion-card-header>
+            <ion-card-title>Poslední přírůstek</ion-card-title>
+          </ion-card-header>
+          <ion-card-content class="last-content">
+            <img [src]="last.imageUrl" [alt]="last.name" class="last-poster" (error)="last.imageUrl = 'assets/no-poster.png'" />
+            <div class="last-info">
+              <h3>{{ last.name }}</h3>
+              <p>Uloženo: {{ last.createdAt | date:'dd.MM.yyyy HH:mm' }}</p>
+              <ion-badge color="primary">Známka: ⭐ {{ last.value }} / 10</ion-badge>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      }
+    }
+
+    <!-- ℹ️ O APLIKACI -->
+    <ion-card class="about-card">
+      <ion-card-header>
+        <ion-card-title>O aplikaci</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p class="about-desc">Osobní filmová databáze vytvořená v Ionicu a Angularu.</p>
+      </ion-card-content>
+    </ion-card>
+
+  </div>
 </ion-content>

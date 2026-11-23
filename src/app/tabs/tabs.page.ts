@@ -8,9 +8,9 @@ import {
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import {
-  calculatorOutline,
-  informationCircleOutline,
-  timeOutline,
+  filmOutline,
+  heartOutline,
+  personCircleOutline,
 } from 'ionicons/icons';
 
 @Component({
@@ -24,9 +24,9 @@ export class TabsPage {
 
   constructor() {
     addIcons({
-      calculatorOutline,
-      informationCircleOutline,
-      timeOutline,
+      'film-outline': filmOutline,
+      'heart-outline': heartOutline,
+      'person-circle-outline': personCircleOutline,
     });
   }
 }

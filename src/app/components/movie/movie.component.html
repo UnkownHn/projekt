@@ -1,0 +1,48 @@
+<ion-card>
+  <ion-card-header>
+    <ion-card-title>{{ heading() }}</ion-card-title>
+  </ion-card-header>
+
+  <ion-card-content>
+    <!-- Název filmu -->
+    <ion-input
+      label="Název filmu"
+      label-placement="stacked"
+      fill="outline"
+      placeholder="Například Pán prstenů"
+      [(ngModel)]="movieName"
+    ></ion-input>
+
+    <div style="height: 1rem;"></div>
+
+    <!-- URL obrázku / plakátu -->
+    <ion-input
+      label="URL obrázku (plakátu)"
+      label-placement="stacked"
+      fill="outline"
+      placeholder="https://example.com/poster.jpg"
+      [(ngModel)]="movieImageUrl"
+    ></ion-input>
+
+    <div style="height: 1rem;"></div>
+
+    <!-- Hodnocení filmu (Slider) -->
+    <ion-item lines="none">
+      <ion-range label="Hodnocení: {{ movieRating }}" [min]="1" [max]="10" [step]="1" [pin]="true" [(ngModel)]="movieRating">
+        <ion-label slot="start">1</ion-label>
+        <ion-label slot="end">10</ion-label>
+      </ion-range>
+    </ion-item>
+
+    <!-- Tlačítko pro uložení -->
+    <ion-button
+      class="save-button"
+      expand="block"
+      color="success"
+      [disabled]="!movieName.trim()"
+      (click)="save()"
+    >
+      Uložit film do databáze
+    </ion-button>
+  </ion-card-content>
+</ion-card>
