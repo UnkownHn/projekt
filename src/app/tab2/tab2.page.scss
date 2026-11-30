@@ -35,7 +35,7 @@
 .saved-poster {
   width: 100%;
   height: 22rem;
-  object-fit: cover; // Zabrání deformaci obrázku!
+  object-fit: cover;
   object-position: center top;
   background: #09090b;
 }
@@ -69,7 +69,6 @@ ion-card-content {
   margin-bottom: 0.5rem;
 }
 
-// Vylepšené tlačítko pro odstranění 
 .action-btn {
   margin-top: 0.5rem;
   --border-radius: 8px;

@@ -23,14 +23,31 @@ export class MovieService {
     this.initialized = true;
   }
 
-  async add(movie: Movie): Promise<void> {
+  async saveOrUpdate(movie: Movie): Promise<void> {
     await this.initialize();
-    const updated = [movie, ...this.movies()];
+    const current = this.movies();
+    
+    const existingIndex = current.findIndex(
+      (m) => m.id === movie.id || (m.name && movie.name && m.name.toLowerCase() === movie.name.toLowerCase())
+    );
+
+    let updated: Movie[];
+    if (existingIndex >= 0) {
+      updated = [...current];
+      updated[existingIndex] = {
+        ...updated[existingIndex],
+        value: movie.value,
+        createdAt: new Date().toISOString()
+      };
+    } else {
+      updated = [movie, ...current];
+    }
+
     this.movies.set(updated);
     await this.saveToStorage(updated);
   }
 
-  async remove(id: string): Promise<void> {
+  async remove(id: string | number): Promise<void> {
     await this.initialize();
     const updated = this.movies().filter((m) => m.id !== id);
     this.movies.set(updated);
@@ -40,6 +57,11 @@ export class MovieService {
   async clear(): Promise<void> {
     this.movies.set([]);
     await Preferences.remove({ key: this.storageKey });
+  }
+
+  // Alias pro kompatibilitu s Tab2Page (tlačítko "Smazat vše")
+  async clearAll(): Promise<void> {
+    await this.clear();
   }
 
   private async saveToStorage(list: Movie[]): Promise<void> {

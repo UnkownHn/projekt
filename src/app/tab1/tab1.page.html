@@ -9,14 +9,15 @@
     
     <!-- Vyhledávací formulář -->
     <div class="search-bar">
-      <ion-input
-        label="Hledat film"
-        label-placement="stacked"
-        fill="outline"
-        placeholder="Zadej název filmu (např. Avatar, Batman)..."
-        [(ngModel)]="searchTerm"
-        (keyup.enter)="searchMovies()"
-      ></ion-input>
+      <div class="search-input-container">
+        <label class="custom-input-label">Hledat film</label>
+        <ion-input
+          fill="outline"
+          placeholder="Zadej název filmu (např. Avatar, Batman)..."
+          [(ngModel)]="searchTerm"
+          (keyup.enter)="searchMovies()"
+        ></ion-input>
+      </div>
       <ion-button (click)="searchMovies()" [disabled]="loading()" class="search-btn">
         Hledat
       </ion-button>
@@ -49,28 +50,31 @@
       <div class="movies-grid">
         @for (movie of movies(); track movie.id) {
           <ion-card class="movie-card">
-            <img
-              [src]="movie.posterUrl"
-              [alt]="movie.title"
-              class="poster-img"
-              (error)="movie.posterUrl = 'assets/no-poster.png'"
-              (click)="openDetail(movie)"
-            />
+            
+            <!-- Poster s přilepeným zeleným štítkem v rohu -->
+            <div class="poster-container">
+              <img
+                [src]="movie.posterUrl"
+                [alt]="movie.title"
+                class="poster-img"
+                (error)="movie.posterUrl = 'assets/no-poster.png'"
+                (click)="openDetail(movie)"
+              />
+              @if (savedIds()[movie.id]) {
+                <div class="poster-saved-badge">✓ Uloženo</div>
+              }
+            </div>
+
+            <!-- Hlavička karty pouze s názvem -->
             <ion-card-header>
-              <ion-card-subtitle>{{ movie.releaseYear }}</ion-card-subtitle>
               <ion-card-title (click)="openDetail(movie)">
                 {{ movie.title }}
               </ion-card-title>
             </ion-card-header>
 
             <ion-card-content>
-              <p class="description">{{ movie.description }}</p>
-
-              <ion-button expand="block" fill="clear" size="small" class="detail-trigger-btn" (click)="openDetail(movie)">
-                🔍 Zobrazit detail filmu
-              </ion-button>
-
-              <ion-item lines="none" class="rating-item">
+              <!-- Slider hodnocení -->
+              <div class="rating-item">
                 <ion-range
                   [min]="1"
                   [max]="10"
@@ -82,20 +86,43 @@
                   <ion-label slot="start">1</ion-label>
                   <ion-label slot="end">10</ion-label>
                 </ion-range>
-              </ion-item>
+              </div>
 
               <p class="rating-label">
-                Tvoje hodnocení: <strong>⭐ {{ getRating(movie.id) }} / 10</strong>
+                Tvoje hodnocení: <strong [style.color]="getRatingColor(movie.id)">⭐ {{ getRating(movie.id) }} / 10</strong>
               </p>
 
+              <!-- Tlačítko pro detail s fill="clear" pro správné použití modré barvy -->
               <ion-button
                 expand="block"
-                [color]="savedIds()[movie.id] ? 'medium' : 'success'"
-                class="action-btn"
-                (click)="saveMovie(movie)"
+                fill="clear"
+                class="detail-action-btn"
+                (click)="openDetail(movie)"
               >
-                {{ savedIds()[movie.id] ? '✓ Uloženo v databázi' : 'Uložit do mých filmů' }}
+                🔍 Zobrazit detail filmu
               </ion-button>
+
+              <!-- Hlavní tlačítko pro uložení nebo úpravu hodnocení -->
+              @if (!savedIds()[movie.id]) {
+                <ion-button
+                  expand="block"
+                  color="success"
+                  class="action-btn"
+                  (click)="saveMovie(movie)"
+                >
+                  Uložit do mých filmů
+                </ion-button>
+              } @else {
+                <ion-button
+                  expand="block"
+                  color="warning"
+                  fill="outline"
+                  class="action-btn"
+                  (click)="updateRating(movie)"
+                >
+                  ✏️ Upravit hodnocení
+                </ion-button>
+              }
             </ion-card-content>
           </ion-card>
         }

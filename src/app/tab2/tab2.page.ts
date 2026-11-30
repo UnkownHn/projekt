@@ -1,24 +1,25 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { DatePipe } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import {
-  IonButton,
+  IonHeader,
+  IonToolbar,
+  IonTitle,
+  IonContent,
   IonCard,
-  IonCardContent,
   IonCardHeader,
   IonCardTitle,
-  IonContent,
-  IonHeader,
-  IonTitle,
-  IonToolbar,
+  IonCardContent,
+  IonButton
 } from '@ionic/angular';
 import { MovieService } from '../services/movie.service';
 
 @Component({
   selector: 'app-tab2',
-  templateUrl: 'tab2.page.html',
-  styleUrls: ['tab2.page.scss'],
+  templateUrl: './tab2.page.html',
+  styleUrls: ['./tab2.page.scss'],
+  standalone: true,
   imports: [
-    DatePipe,
+    CommonModule,
     IonHeader,
     IonToolbar,
     IonTitle,
@@ -27,7 +28,7 @@ import { MovieService } from '../services/movie.service';
     IonCardHeader,
     IonCardTitle,
     IonCardContent,
-    IonButton,
+    IonButton
   ],
 })
 export class Tab2Page implements OnInit {
@@ -37,7 +38,16 @@ export class Tab2Page implements OnInit {
     await this.movieService.initialize();
   }
 
+  // Alias / metoda remove pro shodu s HTML šablonou
   async remove(id: string): Promise<void> {
     await this.movieService.remove(id);
+  }
+
+  async removeMovie(id: string): Promise<void> {
+    await this.movieService.remove(id);
+  }
+
+  async clearAllMovies(): Promise<void> {
+    await this.movieService.clearAll();
   }
 }

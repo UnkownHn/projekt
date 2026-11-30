@@ -18,6 +18,7 @@ import { Movie } from '../models/movie';
   selector: 'app-tab3',
   templateUrl: './tab3.page.html',
   styleUrls: ['./tab3.page.scss'],
+  standalone: true,
   imports: [
     CommonModule,
     IonHeader,
@@ -40,6 +41,17 @@ export class Tab3Page implements OnInit {
 
   readonly totalMovies = computed(() => this.movieService.movies().length);
 
+  // Přidáno pro šablonu tab3 (poslední přidaný film)
+  readonly lastAddedMovie = computed(() => {
+    const movies = this.movieService.movies();
+    if (movies.length === 0) return null;
+    return movies.reduce((latest, current) => {
+      const latestTime = latest.createdAt ? new Date(latest.createdAt).getTime() : 0;
+      const currentTime = current.createdAt ? new Date(current.createdAt).getTime() : 0;
+      return currentTime > latestTime ? current : latest;
+    }, movies[0]);
+  });
+
   readonly averageRating = computed(() => {
     const movies = this.movieService.movies();
     if (movies.length === 0) return '0.0';
@@ -47,7 +59,6 @@ export class Tab3Page implements OnInit {
     return (sum / movies.length).toFixed(1);
   });
 
-  // Opravený název i výpočet – čistě počet filmů s hodnocením 10
   readonly countOfTens = computed(() => {
     const movies = this.movieService.movies();
     return movies.filter(m => Math.round(m.value) === 10).length;
@@ -63,20 +74,12 @@ export class Tab3Page implements OnInit {
   readonly topMovies = computed<Movie[]>(() => {
     const movies = this.movieService.movies();
     const ratedMovies = movies.filter(m => Number.isFinite(Number(m.value)));
-
     if (ratedMovies.length === 0) return [];
-
     const highestRating = Math.max(...ratedMovies.map(m => Number(m.value)));
 
     return ratedMovies
       .filter(m => Number(m.value) === highestRating)
       .sort((a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime());
-  });
-
-  readonly lastAddedMovie = computed<Movie | null>(() => {
-    const movies = this.movieService.movies();
-    if (movies.length === 0) return null;
-    return [...movies].sort((a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime())[0];
   });
 
   readonly ratingDistribution = computed(() => {

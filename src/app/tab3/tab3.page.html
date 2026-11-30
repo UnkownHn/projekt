@@ -7,7 +7,7 @@
 <ion-content [fullscreen]="true" class="ion-padding">
   <div class="tab3-container">
     
-    <!-- 4 HLAVNÍ METRIKY (ČISTÝ DESIGN) -->
+    <!-- 4 HLAVNÍ METRIKY -->
     <div class="metrics-grid-4">
       <div class="metric-box">
         <span class="metric-value">{{ totalMovies() }}</span>
@@ -35,7 +35,7 @@
       </ion-card>
     } @else {
 
-      <!-- 🏆 TVÉ NEJLEPŠÍ FILMY -->
+      <!-- TVÉ NEJLEPŠÍ FILMY -->
       @if (topMovies().length > 0) {
         <ion-card class="top-movie-card">
           <ion-card-header>
@@ -55,7 +55,7 @@
         </ion-card>
       }
 
-      <!-- 📊 ROZDĚLENÍ HODNOCENÍ -->
+      <!-- ROZDĚLENÍ HODNOCENÍ -->
       <ion-card class="chart-card">
         <ion-card-header>
           <ion-card-title>Rozdělení hodnocení</ion-card-title>
@@ -81,7 +81,7 @@
         </ion-card-content>
       </ion-card>
 
-      <!-- 🕒 POSLEDNÍ PŘIDANÝ FILM -->
+      <!-- POSLEDNÍ PŘIDANÝ FILM -->
       @if (lastAddedMovie(); as last) {
         <ion-card class="last-added-card">
           <ion-card-header>
@@ -99,7 +99,7 @@
       }
     }
 
-    <!-- ℹ️ O APLIKACI -->
+    <!-- O APLIKACI -->
     <ion-card class="about-card">
       <ion-card-header>
         <ion-card-title>O aplikaci</ion-card-title>
