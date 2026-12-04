@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { IonApp, IonRouterOutlet, Platform } from '@ionic/angular';
 import { StatusBar, Style } from '@capacitor/status-bar';
 
@@ -8,7 +8,7 @@ import { StatusBar, Style } from '@capacitor/status-bar';
   imports: [IonApp, IonRouterOutlet],
 })
 export class AppComponent implements OnInit {
-  constructor(private platform: Platform) {}
+  private platform = inject(Platform);
 
   ngOnInit() {
     this.initializeApp();
