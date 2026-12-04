@@ -36,9 +36,11 @@
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
 
-/* Jemnější pozadí */
+/* Sjednocené pozadí a bezpečné zóny pro obsah */
 ion-content {
   --background: #121212;
+  --padding-top: env(safe-area-inset-top);
+  --padding-bottom: env(safe-area-inset-bottom);
 }
 
 ion-toast {
@@ -47,4 +49,54 @@ ion-toast {
   --border-radius: 12px;
   --box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
   font-weight: 500;
+}
+
+/* Vynucení tmavého pozadí pro Ionic hlavičky, toolbary a spodní lištu s taby */
+ion-header, ion-toolbar, ion-tab-bar {
+  --background: #121212 !important;
+  background: #121212 !important;
+  --color: #ffffff !important;
+  color: #ffffff !important;
+}
+
+/* Barva neaktivních ikonek a textů ve spodní liště (taby) */
+ion-tab-button {
+  --color: #9ca3af !important;
+  --color-selected: #3b82f6 !important; /* Modrá pro aktivní záložku */
+}
+
+/* Oprava nadpisů v hlavičkách */
+ion-title {
+  color: #ffffff !important;
+}
+
+/* Vynucení bílé barvy textu pro běžné elementy a chipy v celé aplikaci */
+ion-chip, ion-badge, p, span, h1, h2, h3, h4, h5, h6, label {
+  color: #ffffff !important;
+}
+
+/* Oprava pozadí a textu pro čipy (populární tipy jako Pán prstenů, Duna) */
+ion-chip {
+  --background: #1e1e1e !important;
+  --color: #ffffff !important;
+  border: 1px solid #333333;
+}
+
+/* Oprava šedých nebo špatně čitelných textů v popisech */
+.text-muted, ion-note, .sc-ion-label-ios, .sc-ion-label-md {
+  color: #b3b3b3 !important;
+}
+
+/* Absolutní vynucení bílého textu pro všechny názvy filmů a texty uvnitř karet */
+ion-card,
+ion-card ion-card-title,
+ion-card ion-card-subtitle,
+ion-card ion-card-content,
+ion-card p,
+ion-card span,
+ion-card div,
+.card-content p,
+ion-card-content * {
+  color: #ffffff !important;
+  --color: #ffffff !important;
 }
